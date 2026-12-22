@@ -23,6 +23,7 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-in
 
 # Codigo de la app (public/build con CSS/JS ya compilados va incluido)
 COPY . .
+RUN cp /var/www/html/docker/certs/tidb-ca.pem /usr/local/share/ca-certificates/tidb-ca.crt && update-ca-certificate
 RUN composer dump-autoload --optimize --no-dev --no-scripts \
  && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
  && chown -R www-data:www-data storage bootstrap/cache
